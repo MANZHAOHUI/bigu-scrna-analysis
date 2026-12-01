@@ -1,0 +1,12 @@
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+.DS_Store
+# data and results are not part of the repository
+*.rds
+*.RData
+*.xlsx
+*.csv
+*.pdf
+*.png
