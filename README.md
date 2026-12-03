@@ -62,6 +62,23 @@ The public datasets (GEO GSE165149, GSE173241, GSE164461, GSE236731, GSE252872, 
 - Participants are coded CC, LL and ZZ (matching the GSA deposition); the scripts derive the participant from the first two characters of `sampleinf`.
 - Cluster labels follow the deposited object (annotation of 2026-11-30): clusters 3 and 6 are the NK clusters `NK_C01_KLRC2` and `NK_C02_SH2D1B`, cluster 8 is `gdT_KLRC1` (kept in the CD4 + T cells group of `major_cluster`), cluster 19 is `Basophils`, and clusters 7, 15 and 20 are `Unassigned_C01`, `Unassigned_C02_KLF12` and `Unassigned_C03`. Cluster 12 (`Megakaryocytes` in the object) is `Platelets` in the manuscript.
 - The Day-0 detectability strata of `02_geneset_refinement.R` and the row order of the permutation test in `06f_NDD_weighted_evidence.R` are recorded explicitly in those scripts (by cluster number and by label), so that the published gene sets and permutation P values are reproduced exactly under the present cluster labels.
+- Two sets of tables in the data package were produced before the final annotation and still carry earlier cluster labels: `result_tables/cell_counts/cells_per_cluster_and_sample.csv` and the column names of the eight tables in `metascape/`. The clusters (numbers 0 to 20) and their cells are the same; only the labels differ. Labels that differ:
+
+| Cluster | Label in these tables | Label in the code and the article |
+|---|---|---|
+| 3 | `CD4_C02_KLRC2` | `NK_C01_KLRC2` |
+| 6 | `CD4_C04_SH2D1B` | `NK_C02_SH2D1B` |
+| 7 | `Neutrophils` | `Unassigned_C01` |
+| 8 | `CD4_C05_KLRC1` | `gdT_KLRC1` |
+| 9 | `CD8_C03_LEF1_C09` (`metascape/` only) | `CD8_C03_LEF1` |
+| 12 | `Megakaryocytes` | `Megakaryocytes` in the code, Platelets in the article |
+| 15 | `CD8_C04_KLF12` (cell counts), `CD8_C03_LEF1_C15` (`metascape/`) | `Unassigned_C02_KLF12` |
+| 17 | `Plasma_cells` (`metascape/` only) | `Plasma cells` |
+| 18 | `DC_C02_ITCM2` | `DC_C02_ITM2C` |
+| 19 | `hematopoietic precursor cells` (cell counts), `hematopoietic_precursor_cells` (`metascape/`) | `Basophils` |
+| 20 | `undefined` (cell counts only) | `Unassigned_C03` |
+
+  In `cells_per_cluster_and_sample.csv` the labels also keep the suffix after `|` of the earlier annotation (for example `|Terma` for clusters 3, 6 and 8); the code removes everything after `|` from cluster labels, and the article does not use these suffixes.
 
 ## Scripts and run order
 
